@@ -1,0 +1,1 @@
+This Project is about annotating unbounded secrets in text. At this stage, please refer to the “Privacy_annotation.pdf” file for more information.
