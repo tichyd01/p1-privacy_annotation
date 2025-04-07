@@ -5,17 +5,22 @@ def parse_arguments():
     parser.add_argument(
         "--dataset",
         type=str, 
+        choices = ["amazon_multilingual_reviews", "BSD"],
+        default = "amazon_multilingual_reviews",
         help="specify the dataset you want to use"
         )
     parser.add_argument(
         "--split", 
         type=str, 
         choices = ["train", "test", "validation", "all"],
+        default = "all",
         help="specify which split of the data you want to use"
         )
     parser.add_argument(
         "--model",
         type=str,
+        choices = ["Mistral"],
+        default = "Mistral",
         help="specify what model you want to use"
         )
     return parser.parse_args()
