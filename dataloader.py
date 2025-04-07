@@ -21,7 +21,13 @@ class Dataloader:
     @staticmethod
     def get_amazon_multilingual_reviews(split):
         if split is None or split == "all":
-            df = load_dataset("SetFit/amazon_reviews_multi_en").to_pandas()
+            dataset = load_dataset("SetFit/amazon_reviews_multi_en")
+            
+            df_train = dataset["train"].to_pandas()
+            df_test = dataset["test"].to_pandas()
+            df_val = dataset["validation"].to_pandas()
+            
+            df = pd.concat([df_train, df_test, df_val])
             return df
         else: 
             df = load_dataset("SetFit/amazon_reviews_multi_en", split = split).to_pandas()
