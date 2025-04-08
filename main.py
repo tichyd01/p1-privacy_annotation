@@ -12,11 +12,11 @@ df = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
 
 #print(args.args.model)
 
-pipe = modelloader.load_model(args.args.model)
+model, tokenizer = modelloader.load_model(args.args.model)
 
 system_prompt = "Summarize this review in one sentence:"
 sample_review = df.iloc[0]["text"]
 print(sample_review)
 
-response = generate.generate(sample_review, system_prompt, pipe)
+response = generate.generate(sample_review, system_prompt, model, tokenizer)
 print(response)

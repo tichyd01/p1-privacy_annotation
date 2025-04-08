@@ -16,10 +16,4 @@ def load_mistral():
     model = AutoAWQForCausalLM.from_quantized(model_path, device="cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     
-    pipe = pipeline(
-        "text-generation",
-        model=model,
-        tokenizer=tokenizer,
-        device=0 if torch.cuda.is_available() else -1
-    )
-    return pipe
+    return model, tokenizer
