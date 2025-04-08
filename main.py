@@ -11,7 +11,7 @@ df = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
 
 model = modelloader.load_model(args.args.model)
 
-system_prompt = "Summarize this review in one sentence and dont write more than one sentence."
+system_prompt = "Summarize this review in one sentence and dont write more or less than one sentence."
 sample_review = df.iloc[0]["text"]
 print(sample_review)
 
