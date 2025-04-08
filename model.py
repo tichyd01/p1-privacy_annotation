@@ -6,12 +6,12 @@ class Model:
         raise NotImplementedError("Please Implement this method")
         
 class Mistral(Model):
-    def __init__(model, tokenizer, device):
+    def __init__(self, model, tokenizer, device):
         self.model = model
         self.tokenizer = tokenizer
         self.device = device
     
-    def generate(instruction, system_prompt):
+    def generate(self, instruction, system_prompt):
         input_text = f"<s>[INST] {system_prompt}\n{instruction} [/INST]"
     
         encodeds = tokenizer(input_text, return_tensors="pt", add_special_tokens=False)
