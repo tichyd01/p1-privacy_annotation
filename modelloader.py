@@ -2,6 +2,7 @@ from transformers import pipeline
 import torch
 from awq import AutoAWQForCausalLM
 from transformers import AutoTokenizer
+import model
 
 
 def load_model(name): 
@@ -13,7 +14,9 @@ def load_model(name):
 def load_mistral():
     model_path = "TheBloke/Mistral-7B-v0.1-AWQ"
 
-    model = AutoAWQForCausalLM.from_quantized(model_path, device="cuda" if torch.cuda.is_available() else "cpu")
+    device="cuda" if torch.cuda.is_available() else "cpu"
+
+    model = AutoAWQForCausalLM.from_quantized(model_path, device = device)
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     
-    return model, tokenizer
+    return model.Mistral(model, tokenizer, device)
