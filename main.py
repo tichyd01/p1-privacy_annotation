@@ -3,7 +3,6 @@ import pandas as pd
 import dataloader
 import settings
 import modelloader
-import generate
 import model
 
 args = settings.Settings(settings.parse_arguments())
