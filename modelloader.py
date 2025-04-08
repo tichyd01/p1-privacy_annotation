@@ -2,7 +2,7 @@ from transformers import pipeline
 import torch
 from awq import AutoAWQForCausalLM
 from transformers import AutoTokenizer
-import model
+import model as mod
 
 
 def load_model(name): 
@@ -19,4 +19,4 @@ def load_mistral():
     model = AutoAWQForCausalLM.from_quantized(model_path, device = device)
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     
-    return model.Mistral(model, tokenizer, device)
+    return mod.Mistral(model, tokenizer, device)

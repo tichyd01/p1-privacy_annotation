@@ -1,3 +1,6 @@
+from awq import AutoAWQForCausalLM
+from transformers import AutoTokenizer
+
 class Model:
     def generate(instruction, system_prompt):
         raise NotImplementedError("Please Implement this method")
