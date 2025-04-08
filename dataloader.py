@@ -9,6 +9,8 @@ class Dataloader:
             return Dataloader.getBSD(split)
         elif dataset_name == "amazon_multilingual_reviews":
             return Dataloader.get_amazon_multilingual_reviews(split)
+        else:
+            return Dataloader.get_amazon_multilingual_reviews(split)
     
     
     BSD_url = "https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/test.json"
