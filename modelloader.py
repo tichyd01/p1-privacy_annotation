@@ -12,7 +12,7 @@ def load_model(name):
         return load_mistral()
 
 def load_mistral():
-    model_path = "TheBloke/Mistral-7B-Instruct-v0.1-AWQ"
+    model_path = "mistralai/Mistral-7B-v0.1"
 
     device="cuda" if torch.cuda.is_available() else "cpu"
 
