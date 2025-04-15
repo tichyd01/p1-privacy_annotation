@@ -13,7 +13,7 @@ class Mistral(Model):
         self.device = device
     
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant"):
-        input_text = f"<s>[INST] {system_prompt} [/INST] {instruction}: {text}"        
+        input_text = f"[INST] {system_prompt} [/INST] {instruction}: {text}"        
         encodeds = self.tokenizer(input_text, return_tensors="pt", add_special_tokens=False)
         model_inputs = encodeds.to(self.device)
         
