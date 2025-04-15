@@ -16,7 +16,7 @@ def load_mistral():
 
     device="cuda" if torch.cuda.is_available() else "cpu"
 
-    model = AutoAWQForCausalLM.from_quantized(model_path, device = device)
+    model = AutoModelForCausalLM.from_pretrained((model_path, device = device)
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     
     return mod.Mistral(model, tokenizer, device)
