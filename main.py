@@ -1,19 +1,24 @@
-import pandas as pd
+import datasets
 
 import dataloader
 import settings
 import modelloader
 import model
+import promptloader
 
-args = settings.Settings(settings.parse_arguments())
 
-df = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
 
-model = modelloader.load_model(args.args.model)
+if __name__ == "__main__":
+    args = settings.Settings(settings.parse_arguments())
+    
+    (prompt, system_prompt) = promptloader.get_prompts(args.args.prompt, args.args.system_prompt)
 
-system_prompt = "Summarize this review in one sentence and dont write more or less than one sentence: "
-sample_review = df.iloc[0]["text"]
-print(sample_review)
+    ds = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
 
-response = model.generate(sample_review, system_prompt)
-print(response)
+    model = modelloader.load_model(args.args.model)
+
+    sample_review = ds[0]["text"]
+    print(sample_review)
+
+    response = model.generate(sample_review, prompt, system_prompt)
+    print(response)
