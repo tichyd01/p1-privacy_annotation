@@ -25,4 +25,4 @@ class Mistral(Model):
         
         response = self.tokenizer.batch_decode(generated_ids)
         
-        return response[0]
+        return response
