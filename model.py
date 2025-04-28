@@ -1,5 +1,4 @@
-from awq import AutoAWQForCausalLM
-from transformers import AutoTokenizer
+from llama_cpp import Llama
 import torch
 
 class Model:
@@ -7,22 +6,15 @@ class Model:
         raise NotImplementedError("Please Implement this method")
         
 class Mistral(Model):
-    def __init__(self, model, tokenizer, device):
+    def __init__(self, model):
         self.model = model
-        self.tokenizer = tokenizer
-        self.device = device
     
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant"):
-        input_text = f"{instruction}: {text}"        
-        encodeds = self.tokenizer(input_text, return_tensors="pt", add_special_tokens=False)
-        model_inputs = encodeds.to(self.device)
+        input_text = [
+            { "role": "system", "content": system_prompt},
+            { "role": "user", f"Task: {instruction}, Content: {text}"}
+        ]        
         
-        generated_ids = self.model.generate(
-            **model_inputs,
-            max_new_tokens=1000,
-            do_sample=True
-        )
-        
-        response = self.tokenizer.batch_decode(generated_ids)
+        response = self.model.create_chat_completion(messages = input_text)
         
         return response
