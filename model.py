@@ -12,7 +12,7 @@ class Mistral(Model):
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant"):
         input_text = [
             { "role": "system", "content": system_prompt},
-            { "role": "user", f"Task: {instruction}, Content: {text}"}
+            { "role": "user", "content": f"Task: {instruction}, Content: {text}"}
         ]        
         
         response = self.model.create_chat_completion(messages = input_text)
