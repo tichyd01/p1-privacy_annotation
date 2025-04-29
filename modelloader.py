@@ -21,7 +21,8 @@ def load_mistral():
     llm = Llama.from_pretrained(
         repo_id="QuantFactory/Mistral-7B-Instruct-v0.1-GGUF",
         filename="Mistral-7B-Instruct-v0.1.Q2_K.gguf",
-        n_gpu_layers=-1  
+        n_gpu_layers=-1,
+        n_ctx=1024
     )
     
     return mod.Mistral(llm)
