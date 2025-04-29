@@ -20,13 +20,20 @@ if __name__ == "__main__":
     reviews = []
     responses = []
     
-    for x in range(10):
+    sample_count = args.args.samples
+    
+    for x in range(sample_count):
         sample_review = ds[x]["text"]
         response = model.generate(sample_review, prompt, system_prompt)
         reviews.append(sample_review)
         responses.append(response)
         
-    for x in range(10):
+    sample_review = ds[41]["text"]
+    response = model.generate(sample_review, prompt, system_prompt)
+    reviews.append(sample_review)
+    responses.append(response)
+    
+    for x in range(sample_count+1):
         print("review: ")
         print(reviews[x])
         print("response: ")

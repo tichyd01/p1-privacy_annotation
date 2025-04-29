@@ -10,6 +10,12 @@ def parse_arguments():
         help = "specify the dataset you want to use"
         )
     parser.add_argument(
+        "--samples",
+        type=int,
+        default = 10,
+        help = "specify how many samples should be used"
+    )
+    parser.add_argument(
         "--split", 
         type=str, 
         choices = ["train", "test", "validation", "all"],

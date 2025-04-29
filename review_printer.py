@@ -16,6 +16,9 @@ print(system_prompt)
 
 
 
-
-#for x in range(100):
-#    print(ds[x])
+review_id = 0
+for x in range(100):
+    print(ds[x])
+    if ds[x]["id"] == 'en_0915276':
+        review_id = x
+print(review_id)
