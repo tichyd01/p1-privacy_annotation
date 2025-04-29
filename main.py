@@ -16,9 +16,19 @@ if __name__ == "__main__":
     ds = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
 
     model = modelloader.load_model(args.args.model)
-
-    sample_review = ds[0]["text"]
-    print(sample_review)
-
-    response = model.generate(sample_review, prompt, system_prompt)
-    print(response)
+    
+    reviews = []
+    responses = []
+    
+    for x in range(10):
+        sample_review = ds[x]["text"]
+        response = model.generate(sample_review, prompt, system_prompt)
+        reviews.append(sample_review)
+        responses.append(response)
+        
+    for x in range(10):
+        print("review: ")
+        print(reviews[x])
+        print("response: ")
+        print(responses[x])
+        print("-------------")

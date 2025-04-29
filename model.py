@@ -17,4 +17,4 @@ class Mistral(Model):
         
         response = self.model.create_chat_completion(messages = input_text)
         
-        return response
+        return response['choices'][0]['message']['content']
