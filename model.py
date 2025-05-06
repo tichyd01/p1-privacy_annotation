@@ -1,6 +1,7 @@
 from llama_cpp import Llama
 import torch
 import re
+import json
 
 class Model:
     def generate(self, instruction, system_prompt):
