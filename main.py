@@ -30,7 +30,7 @@ if __name__ == "__main__":
         decoded = model.decode(response)
         review_json = {
             "id": ds[x]["id"],
-            "annotated": decoded,
+            "annotated": decoded["text"],
             "full_review": sample_review
         }
         
