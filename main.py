@@ -26,9 +26,21 @@ if __name__ == "__main__":
         sample_review = ds[x]["text"]
         response = model.generate(sample_review, prompt, system_prompt)
         reviews.append(sample_review)
-        responses.append(response)
         
-    sample_review = ds[41]["text"]
+        decoded = model.decode(response)
+        review_json = {
+            "id": ds[x]["id"],
+            "annotated": decoded,
+            "full_review": sample_review
+        }
+        
+        responses.append(review_json)
+        
+        
+    print(responses)
+    
+    
+    """sample_review = ds[41]["text"]
     response = model.generate(sample_review, prompt, system_prompt)
     reviews.append(sample_review)
     responses.append(response)
@@ -38,4 +50,4 @@ if __name__ == "__main__":
         print(reviews[x])
         print("response: ")
         print(responses[x])
-        print("-------------")
+        print("-------------")"""

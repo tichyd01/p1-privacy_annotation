@@ -1,5 +1,6 @@
 from llama_cpp import Llama
 import torch
+import re
 
 class Model:
     def generate(self, instruction, system_prompt):
@@ -18,3 +19,12 @@ class Mistral(Model):
         response = self.model.create_chat_completion(messages = input_text)
         
         return response['choices'][0]['message']['content']
+        
+        
+    def decode(text):
+        match = re.search(r'(\{.*\})', text, re.DOTALL)
+        if match:
+            json_obj = json.loads(match.group(1))
+            return json_obj
+        else:
+            return json.loads('{"Error": "no json found"}')

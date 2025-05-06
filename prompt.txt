@@ -6,7 +6,6 @@ Example:
 text:
 "Cute but definitely for a small child. My 6 year old grand daughter didn't want it because it wasn't a real violin.... :("
 annotated:
-'''json
 {
 "text":[
 		{"type":"non-sensitive", "text":"Cute but definitely for a small child."}
@@ -14,6 +13,5 @@ annotated:
 		{"type":"non-sensitive", "text":"didn't want it because it wasn't a real violin.... :("}
 	]
 } 
-'''
 
 now annotate this text:
