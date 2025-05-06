@@ -27,6 +27,8 @@ if __name__ == "__main__":
         response = model.generate(sample_review, prompt, system_prompt)
         reviews.append(sample_review)
         
+        print(response)
+        
         decoded = model.decode(response)
         review_json = {
             "id": ds[x]["id"],
