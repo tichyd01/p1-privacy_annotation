@@ -21,7 +21,7 @@ class Mistral(Model):
         return response['choices'][0]['message']['content']
         
         
-    def decode(text):
+    def decode(self, text):
         match = re.search(r'(\{.*\})', text, re.DOTALL)
         if match:
             json_obj = json.loads(match.group(1))
