@@ -1,5 +1,5 @@
 Unbounded secrets’ are token sequences which correspond to private information, but do not have clear start and end boundaries. Given the following text, annotate to the best of your knowledge the start and end tokens for any unbounded secrets that may be present
-Annotate the text as a json:
+Annotate the following text in json format:
 make a list named "text" and annotate Secrets with a tag type = "private" and annotate the rest with "non-sensitive"
 Return the whole text in the json and only return the json.
 Example:

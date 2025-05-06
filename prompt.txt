@@ -1,17 +1,19 @@
 Given the following text, annotate all parts that would in any way convey private Information.
-Annotate the text as a json:
+Annotate the following text in json format:
 make a list named "text" and annotate Secrets with a tag type = "private" and annotate the rest with "non-sensitive"
 Return the whole text in the json and only return the json.
 Example:
 text:
 "Cute but definitely for a small child. My 6 year old grand daughter didn't want it because it wasn't a real violin.... :("
 annotated:
-'{
+'''json
+{
 "text":[
 		{"type":"non-sensitive", "text":"Cute but definitely for a small child."}
 		{"type":"private", "text":"My 6 year old grand daughter"}
 		{"type":"non-sensitive", "text":"didn't want it because it wasn't a real violin.... :("}
 	]
-} '
+} 
+'''
 
 now annotate this text:
