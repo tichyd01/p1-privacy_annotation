@@ -47,7 +47,7 @@ if __name__ == "__main__":
         
         inference_file = os.path.join(output_dir, f"annotated_{args.args.dataset}/{args.args.split}.json")
         out_file = open(f"inference_file", "w")
-        json.dump(data, out_file, indent="\t")
+        json.dump(responses, out_file, indent="\t")
         out_file.close()
         
         settings_file = os.path.join(output_dir, f"settings-annotated_{args.args.dataset}/{args.args.split}.txt")
