@@ -50,7 +50,7 @@ if __name__ == "__main__":
         out_file.close()
         
         settings_file = os.path.join(output_dir, f"settings-annotated_{args.args.dataset}/{args.args.split}.txt")
-         with open(settings_file, "w") as f:
+        with open(settings_file, "w") as f:
             f.write(f"Dataset: {args.args.dataset}\n")
             f.write(f"Split: {args.args.split}\n")
             f.write(f"Used Samples: {args.args.samples}\n")
