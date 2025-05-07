@@ -1,4 +1,5 @@
 import datasets
+import os
 
 import dataloader
 import settings
@@ -38,6 +39,33 @@ if __name__ == "__main__":
         
         
     print(responses)
+    
+    try:
+        output_dir = args.args.output_dir
+        os.makedirs(out_dir, exist_ok=True)
+        
+        inference_file = os.path.join(output_dir, f"annotated_{args.args.dataset}/{args.args.split}.json"
+        out_file = open(f"inference_file", "w")
+        json.dump(data, out_file, indent="\t")
+        out_file.close()
+        
+        settings_file = os.path.join(output_dir, f"settings-annotated_{args.args.dataset}/{args.args.split}.txt")
+         with open(settings_file, "w") as f:
+            f.write(f"Dataset: {args.args.dataset}\n")
+            f.write(f"Split: {args.args.split}\n")
+            f.write(f"Used Samples: {args.args.samples}\n")
+            f.write(f"Model: {args.args.model}\n")
+            f.write(f"Prompt file: {args.args.prompt}\n")
+            f.write(f"Prompt: {prompt}\n")
+            f.write(f"System prompt file: {args.args.system_prompt}\n")
+            f.write(f"System Prompt: {system_prompt}\n")
+            f.write(f"Output dir: {output_dir}\n")
+
+
+        
+        
+    except TypeError as e:
+        print("Error savong Results:", e)
     
     
     """sample_review = ds[41]["text"]

@@ -41,6 +41,12 @@ def parse_arguments():
         default = "./system_prompt.txt",
         help = "specify the path to a file which contains the system prompt"
     )
+    parser.add_argument(
+        "--output_dir",
+        type=str,
+        default = "./testing_output",
+        help = "specify the path to the output dir in which we want to write"
+    )
     return parser.parse_args()
     
 class Settings(object):
