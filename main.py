@@ -45,7 +45,7 @@ if __name__ == "__main__":
         output_dir = args.args.output_dir
         os.makedirs(output_dir, exist_ok=True)
         
-        inference_file = os.path.join(output_dir, f"annotated_{args.args.dataset}/{args.args.split}.json")
+        inference_file = os.path.join(output_dir, f"annotated_{args.args.dataset}-{args.args.split}.json")
         out_file = open(inference_file, "w")
         json.dump(responses, out_file, indent="\t")
         out_file.close()
