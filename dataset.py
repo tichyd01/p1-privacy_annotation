@@ -14,8 +14,8 @@ class Amazon_reviews_dataset(Dataset):
         
     #as per iterator pattern: get the next element fron the dataset
     def get_next(self):
-        datapoint = dataset[idx]
-        idx += 1
+        datapoint = self.dataset[idx]
+        self.idx += 1
         return datapoint["text"], datapoint
         
     #decoded is the returned json from the model decoder, datapoint the full datapoint that is given
