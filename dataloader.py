@@ -1,7 +1,7 @@
 import pandas as pd
 from datasets import load_dataset, concatenate_datasets
 
-import dataset
+import dataset as ds
 
 class Dataloader:
     
@@ -45,7 +45,7 @@ class Dataloader:
             
             full_dataset = concatenate_datasets([train_ds, test_ds, val_ds])
             
-            return dataset.Amazon_reviews_dataset(full_dataset)
+            return ds.Amazon_reviews_dataset(full_dataset)
         else: 
-            return dataset.Amazon_reviews_dataset(load_dataset("SetFit/amazon_reviews_multi_en", split = split))
+            return ds.Amazon_reviews_dataset(load_dataset("SetFit/amazon_reviews_multi_en", split = split))
         
