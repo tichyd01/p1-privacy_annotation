@@ -45,7 +45,7 @@ class Dataloader:
             
             full_dataset = concatenate_datasets([train_ds, test_ds, val_ds])
             
-            return Amazon_reviews_dataset(full_dataset)
+            return dataset.Amazon_reviews_dataset(full_dataset)
         else: 
-            return Amazon_reviews_dataset(load_dataset("SetFit/amazon_reviews_multi_en", split = split))
+            return dataset.Amazon_reviews_dataset(load_dataset("SetFit/amazon_reviews_multi_en", split = split))
         
