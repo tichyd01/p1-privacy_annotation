@@ -1,6 +1,8 @@
 import pandas as pd
 from datasets import load_dataset, concatenate_datasets
 
+import dataset
+
 class Dataloader:
     
     @staticmethod
@@ -17,7 +19,8 @@ class Dataloader:
     
     @staticmethod 
     def getBSD(split):
-        if split is None or split == "all":
+        raise NotImplementedError("we need to have a dataset class implementation for BSD first")
+        """if split is None or split == "all":
             train_ds = load_dataset("json", data_files = f"https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/train.json")
             test_ds = load_dataset("json", data_files = f"https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/test.json")
             val_ds = load_dataset("json", data_files = f"https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/dev.json")
@@ -29,7 +32,7 @@ class Dataloader:
             split = "dev"
             
         ds = load_dataset("json", data_files = f"https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/{split}.json")
-        return ds["train"]
+        return ds["train"]"""
     
     @staticmethod
     def get_amazon_multilingual_reviews(split):
@@ -42,7 +45,7 @@ class Dataloader:
             
             full_dataset = concatenate_datasets([train_ds, test_ds, val_ds])
             
-            return full_dataset
+            return Amazon_reviews_dataset(full_dataset)
         else: 
-            return load_dataset("SetFit/amazon_reviews_multi_en", split = split)
+            return Amazon_reviews_dataset(load_dataset("SetFit/amazon_reviews_multi_en", split = split))
         

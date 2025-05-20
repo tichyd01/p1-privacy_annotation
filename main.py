@@ -7,6 +7,7 @@ import settings
 import modelloader
 import model
 import promptloader
+import dataset
 
 
 
@@ -25,16 +26,12 @@ if __name__ == "__main__":
     sample_count = args.args.samples
     
     for x in range(sample_count):
-        sample_review = ds[x]["text"]
+        sample_review, datapoint = ds.get_next()
         response = model.generate(sample_review, prompt, system_prompt)
         reviews.append(sample_review)
                 
         decoded = model.decode(response)
-        review_json = {
-            "id": ds[x]["id"],
-            "annotated": decoded["text"],
-            "full_review": sample_review
-        }
+        review_json = ds.generate_json(decoded, datapoint)
         
         responses.append(review_json)
         
@@ -56,10 +53,10 @@ if __name__ == "__main__":
             f.write(f"Split: {args.args.split}\n")
             f.write(f"Used Samples: {args.args.samples}\n")
             f.write(f"Model: {args.args.model}\n")
-            f.write(f"Prompt file: {args.args.prompt}\n")
-            f.write(f"Prompt: {prompt}\n")
-            f.write(f"System prompt file: {args.args.system_prompt}\n")
-            f.write(f"System Prompt: {system_prompt}\n")
+            f.write(f"Prompt file: '{args.args.prompt}'\n")
+            f.write(f"Prompt: '{prompt}'\n")
+            f.write(f"System prompt file: '{args.args.system_prompt}'\n")
+            f.write(f"System Prompt: '{system_prompt}'\n")
             f.write(f"Output dir: {output_dir}\n")
 
 

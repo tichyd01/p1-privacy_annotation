@@ -1,6 +1,5 @@
 from llama_cpp import Llama
 import torch
-import re
 import json
 
 class Model:
@@ -23,9 +22,15 @@ class Mistral(Model):
         
         
     def decode(self, text):
-        match = re.search(r'(\{.*\})', text, re.DOTALL)
-        if match:
-            json_obj = json.loads(match.group(1))
-            return json_obj
-        else:
-            return json.loads('{"Error": "no json found"}')
+        decoder = json.JSONDecoder()
+        while len(text)>0:
+            try:
+                start = text.index('{')
+            except ValueError:
+                break #no "{" found, therefore there cant be a json in the text
+            try:
+                json_obj, idx = decoder.raw_decode(text[start:])
+                return json_obj #valid json found
+            except json.JSONDecodeError:
+                text = text[start+1:] #the possible json was not a valid instance
+        return json.loads('{"Error": "no json found"}')

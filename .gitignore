@@ -4,3 +4,5 @@ __pycache__/
 *.png
 *.docx
 decoding_tester.py
+annotated_amazon_multilingual_reviews-all.json
+settings-annotated_amazon_multilingual_reviews-all.txt
