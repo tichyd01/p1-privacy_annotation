@@ -68,7 +68,7 @@ if __name__ == "__main__":
             elapsed += after_time - before_time
             tries+=1
             
-        inference_times.append(elapsed)
+        inference_times.append(elapsed.total_seconds())
         try_list.append(tries)
 
         
