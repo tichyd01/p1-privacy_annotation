@@ -7,3 +7,4 @@ decoding_tester.py
 annotated_amazon_multilingual_reviews-all.json
 settings-annotated_amazon_multilingual_reviews-all.txt
 grading.txt
+testing_output_*
