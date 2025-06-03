@@ -45,16 +45,23 @@ if __name__ == "__main__":
         response = model.generate(sample_review, prompt, system_prompt)
         after_time = datetime.now()
         
+        print(response)
+        
         #time measurement
         elapsed = after_time - before_time
         
         #get the json object for the annotated review
         decoded = model.decode(response)
         if "Error" in decoded:
+            print("error")
             #inference
             before_time = datetime.now()
             response = model.generate(sample_review, second_prompt, system_prompt)
             after_time = datetime.now()
+            
+            print(response)
+            
+            decoded = model.decode(response)
             
             #time measurement
             elapsed += after_time - before_time
