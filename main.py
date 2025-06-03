@@ -29,6 +29,7 @@ if __name__ == "__main__":
     responses = []
     
     inference_times = []
+    try_list = []
     
     #how many iterations we want to perform
     sample_count = args.args.samples
@@ -67,7 +68,8 @@ if __name__ == "__main__":
             elapsed += after_time - before_time
             tries+=1
             
-        inference_times.append((elapsed, f"tries: {tries}"))
+        inference_times.append(elapsed)
+        try_list.append(tries)
 
         
         #build a json object fo the whole datapoint again
@@ -111,7 +113,7 @@ if __name__ == "__main__":
             f.write(f"Complete time: {complete_time}s\n")
             f.write(f"Distinct times:\n")
             for idx, time in enumerate(inference_times):
-                f.write(f"   {idx}: {time}\n")
+                f.write(f"   {idx}: {time}, {try_list[idx]} tries\n")
 
         
         
