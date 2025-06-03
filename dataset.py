@@ -9,7 +9,7 @@ class Dataset:
         raise NotImplementedError("Please Implement this method")
     
     def calculate_edit_distance(self, string, inference):
-        inference_string = "".join(inference)
+        inference_string = " ".join(sentence["text"] for sentence in inference)
         
         return Levenshtein.distance(string, inference_string)
                 
