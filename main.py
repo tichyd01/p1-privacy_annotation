@@ -108,7 +108,7 @@ if __name__ == "__main__":
         times_file = os.path.join(output_dir, f"inference_times_{args.args.dataset}-{args.args.split}.txt")
         complete_time = sum(inference_times)
         mean_time = complete_time/len(inference_times)
-        with open(settings_file, "w") as f:
+        with open(times_file, "w") as f:
             f.write(f"Mean time: {mean_time}s\n")
             f.write(f"Complete time: {complete_time}s\n")
             f.write(f"Distinct times:\n")
