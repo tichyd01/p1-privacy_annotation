@@ -12,7 +12,7 @@ def parse_arguments():
     parser.add_argument(
         "--samples",
         type=int,
-        default = 100,
+        default = 4,
         help = "specify how many samples should be used"
     )
     parser.add_argument(
