@@ -42,6 +42,12 @@ def parse_arguments():
         help = "specify the path to a file which contains the system prompt"
     )
     parser.add_argument(
+        "--iteration_prompt",
+        type=str,
+        default = "./iteration_prompt.txt",
+        help = "specify the path to a file which contains the prompt with which to query if the first one failed"
+    )
+    parser.add_argument(
         "--output_dir",
         type=str,
         default = "./testing_output",

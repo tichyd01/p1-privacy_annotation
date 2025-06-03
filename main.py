@@ -1,6 +1,7 @@
 import datasets
 import os
 import json
+from datetime import datetime
 
 import dataloader
 import settings
@@ -14,30 +15,66 @@ import dataset
 if __name__ == "__main__":
     args = settings.Settings(settings.parse_arguments())
     
-    (prompt, system_prompt) = promptloader.get_prompts(args.args.prompt, args.args.system_prompt)
+    #get the prompts from their respective files
+    (prompt, system_prompt, second_prompt) = promptloader.get_prompts(args.args.prompt, args.args.system_prompt, args.args.iteration_prompt)
 
+    #get the dataset
     ds = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
 
+    #load model
     model = modelloader.load_model(args.args.model)
     
+    #lists to sve into
     reviews = []
     responses = []
     
+    inference_times = []
+    
+    #how many iterations we want to perform
     sample_count = args.args.samples
     
-    for x in range(sample_count):
+    for _ in range(sample_count):
+        
+        tries = 1
+        
+        #get the next review
         sample_review, datapoint = ds.get_next()
+        
+        #inference
+        before_time = datetime.now()
         response = model.generate(sample_review, prompt, system_prompt)
-        reviews.append(sample_review)
-                
+        after_time = datetime.now()
+        
+        #time measurement
+        elapsed = after_time - before_time
+        
+        #get the json object for the annotated review
         decoded = model.decode(response)
+        if "Error" in decoded:
+            #inference
+            before_time = datetime.now()
+            response = model.generate(sample_review, second_prompt, system_prompt)
+            after_time = datetime.now()
+            
+            #time measurement
+            elapsed += after_time - before_time
+            tries+=1
+            
+        inference_times.append((elapsed, f"tries: {tries}"))
+
+        
+        #build a json object fo the whole datapoint again
         review_json = ds.generate_json(decoded, datapoint)
         
         responses.append(review_json)
         
+        #save the read review
+        reviews.append(sample_review)
+        
         
     print(responses)
     
+    #write results to file
     try:
         output_dir = args.args.output_dir
         os.makedirs(output_dir, exist_ok=True)
@@ -58,7 +95,16 @@ if __name__ == "__main__":
             f.write(f"System prompt file: '{args.args.system_prompt}'\n")
             f.write(f"System Prompt: '{system_prompt}'\n")
             f.write(f"Output dir: {output_dir}\n")
-
+            
+        times_file = os.path.join(output_dir, f"inference_times_{args.args.dataset}-{args.args.split}.txt")
+        complete_time = sum(inference_times)
+        mean_time = complete_time/len(inference_times)
+        with open(settings_file, "w") as f:
+            f.write(f"Mean time: {mean_time}s\n")
+            f.write(f"Complete time: {complete_time}s\n")
+            f.write(f"Distinct times:\n")
+            for idx, time in enumerate(inference_times):
+                f.write(f"   {idx}: {time}\n")
 
         
         

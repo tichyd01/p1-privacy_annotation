@@ -1,0 +1,20 @@
+Unfortionately the last try did not work.
+Please annotate the Secrets in the text again.
+Do not Forget the rules:
+-Annotate the text as a json
+-the whole text must be in a list in the json
+-call the list "text"
+-each sentence must be a new part in the list
+-annotate each sentence by giving it a "type" variable in the object, choices for that are: "private" and "non-sensitive"
+-you will get the text formatted already, you only Need to Change the "type"
+
+a possible Output might be:
+'{
+"text":[
+		{"type":"non-sensitive", "text":"Cute but definitely for a small child."}
+		{"type":"private", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."}
+		{"type":"non-sensitive", "text":":("}
+	]
+}' 
+
+now annotate this:

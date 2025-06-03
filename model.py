@@ -1,19 +1,40 @@
 from llama_cpp import Llama
 import torch
 import json
+import spacy
 
 class Model:
+    def __init__(self):
+        self.nlp = spacy.load("en_core_web_sm")
+    
+    
     def generate(self, instruction, system_prompt):
         raise NotImplementedError("Please Implement this method")
         
+    def get_json_from_string(self, string):
+        doc = self.nlp(string)
+        sentences = []
+        for sent in doc.sents:
+            json_obj = {
+                "type": "",
+                "text": str(sent)
+            }
+            sentences.append(json_obj)
+        res = {"text": sentences}
+        return json.dumps(res)
+        
+        
 class Mistral(Model):
     def __init__(self, model):
+        super().__init__()
         self.model = model
+        
     
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant"):
+        text_json = self.get_json_from_string(text)
         input_text = [
             { "role": "system", "content": system_prompt},
-            { "role": "user", "content": f"Task: {instruction}, Content: {text}"}
+            { "role": "user", "content": f"Task: {instruction}, Content: {text_json}"}
         ]        
         
         response = self.model.create_chat_completion(messages = input_text)
@@ -30,7 +51,10 @@ class Mistral(Model):
                 break #no "{" found, therefore there cant be a json in the text
             try:
                 json_obj, idx = decoder.raw_decode(text[start:])
-                return json_obj #valid json found
+                if isinstance(json_obj, list):
+                    return json_obj #valid json found
+                else:
+                    text = text[start+1:] #the possible json was not a valid instance
             except json.JSONDecodeError:
                 text = text[start+1:] #the possible json was not a valid instance
         return json.loads('{"Error": "no json found"}')
