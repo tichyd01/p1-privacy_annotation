@@ -1,5 +1,23 @@
 import os
 
+
+"""
+read the prompts from their respective files
+
+Parameters:
+    prompt_path (String): the path to the prompt
+    system_prompt_path (String): the path to the system prompt
+    iteration_prompt_path (String): the path to the prompt we try, when the first one failed
+
+Returns:
+    String: the prompt
+    String: the system prompt
+    String: the iteration_prompt
+      
+Raises:
+    Exception: When the path to one of the prompts is incorrect.
+"""
+
 def get_prompts(prompt_path, system_prompt_path, iteration_prompt_path):
     prompt = ""
     system_prompt = ""

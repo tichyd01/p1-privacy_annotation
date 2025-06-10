@@ -5,6 +5,19 @@ import dataset as ds
 
 class Dataloader:
     
+    """
+    returns a dataset that we can work on
+
+    Parameters:
+        dataset_name (String): name of the dataset, as seen in the "help" menu
+        split (String): the split we want to download from that dataset.
+
+    Returns:
+        Dataset: a subclass of Dataset, that will abstract the one we just downloaded
+        
+    Raises:
+        NotImplementedError: When the dataset is not implemented.
+    """
     @staticmethod
     def load_data(dataset_name, split):
         if dataset_name == "BSD":
@@ -17,6 +30,19 @@ class Dataloader:
     
     BSD_url = "https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/test.json"
     
+    
+    """
+    returns a dataset that we can work on
+
+    Parameters:
+        split (String): the split we want to download from that dataset.
+
+    Returns:
+        Dataset: a subclass of Dataset, that will abstract the one we just downloaded
+        
+    Raises:
+        NotImplementedError: every time
+    """
     @staticmethod 
     def getBSD(split):
         raise NotImplementedError("we need to have a dataset class implementation for BSD first")
@@ -34,6 +60,19 @@ class Dataloader:
         ds = load_dataset("json", data_files = f"https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/{split}.json")
         return ds["train"]"""
     
+    
+    """
+    returns a dataset that we can work on
+
+    Parameters:
+        split (String): the split we want to download from that dataset.
+
+    Returns:
+        Dataset: a subclass of Dataset, that will abstract the one we just downloaded
+        
+    Raises:
+        NotImplementedError: When the dataset is not implemented.
+    """
     @staticmethod
     def get_amazon_multilingual_reviews(split):
         if split is None or split == "all":

@@ -8,9 +8,52 @@ class Model:
         self.nlp = spacy.load("en_core_web_sm")
     
     
-    def generate(self, instruction, system_prompt):
+    """
+    has the model do inference
+    the model will get text and instruction and build a prompt from those
+    the system prompt for the model will be given by the system_prompt variable
+
+    Parameters:
+        text (String): the text over which inference is wanted
+        instruction (String): the task-prompt that the model will get
+        system_prompt (String): the system_prompt that the model will get
+
+    Returns:
+        String: a string of what the model returned, at best in json format
+        
+    Raises:
+        NotImplementedError: When the function is called on the parent class.
+    """
+    def generate(self, text, instruction, system_prompt):
         raise NotImplementedError("Please Implement this method")
         
+     
+    """
+    transform the output of the model into a json
+
+    Parameters:
+        text (String): the text, from which the json should be extrapolated
+
+    Returns:
+        dict: a dictionary, containing the json object
+        
+    Raises:
+        NotImplementedError: When the function is called on the parent class.
+    """
+    def decode(self, text):
+        raise NotImplementedError("Please Implement this method")
+
+        
+    """
+    In order to get structured input for the model, we create a json that should be filled out by the model
+    the json will be a list of sentences, with each sentence-object containing a String of its content and an empty "type" field as well.
+
+    Parameters:
+        string (String): string, that should be transformed to json format
+
+    Returns:
+        String: a string in json format
+    """
     def get_json_from_string(self, string):
         doc = self.nlp(string)
         sentences = []
@@ -24,12 +67,29 @@ class Model:
         return json.dumps(res)
         
         
+        
 class Mistral(Model):
     def __init__(self, model):
         super().__init__()
         self.model = model
+       
+       
+    """
+    has the model do inference
+    the model will get text and instruction and build a prompt from those
+    the system prompt for the model will be given by the system_prompt variable
+
+    Parameters:
+        text (String): the text over which inference is wanted
+        instruction (String): the task-prompt that the model will get
+        system_prompt (String): the system_prompt that the model will get
+
+    Returns:
+        String: a string of what the model returned, at best in json format
         
-    
+    Raises:
+        NotImplementedError: When the function is called on the parent class.
+    """
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant"):
         text_json = self.get_json_from_string(text)
         input_text = [
@@ -42,6 +102,18 @@ class Mistral(Model):
         return response['choices'][0]['message']['content']
         
         
+    """
+    transform the output of the model into a json
+
+    Parameters:
+        text (String): the text, from which the json should be extrapolated
+
+    Returns:
+        dict: a dictionary, containing the json object
+        
+    Raises:
+        NotImplementedError: When the function is called on the parent class.
+    """
     def decode(self, text):
         decoder = json.JSONDecoder()
         while len(text)>0:
