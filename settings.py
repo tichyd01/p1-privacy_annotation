@@ -12,7 +12,7 @@ def parse_arguments():
     parser.add_argument(
         "--samples",
         type=int,
-        default = 100,
+        default = 300,
         help = "specify how many samples should be used"
     )
     parser.add_argument(
@@ -28,6 +28,12 @@ def parse_arguments():
         choices = ["Mistral"],
         default = "Mistral",
         help = "specify what model you want to use"
+        )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default = 0.8,
+        help = "specify what temperature the model should use for inference"
         )
     parser.add_argument(
         "--prompt",

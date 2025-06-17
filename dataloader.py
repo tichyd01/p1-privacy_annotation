@@ -20,12 +20,10 @@ class Dataloader:
     """
     @staticmethod
     def load_data(dataset_name, split):
-        if dataset_name == "BSD":
-            return Dataloader.getBSD(split)
-        elif dataset_name == "amazon_multilingual_reviews":
-            return Dataloader.get_amazon_multilingual_reviews(split)
+        if dataset_name == "amazon_multilingual_reviews":
+            return ds.Amazon_reviews_dataset(split)
         else:
-            return Dataloader.get_amazon_multilingual_reviews(split)
+            return ds.Amazon_reviews_dataset(split)
     
     
     BSD_url = "https://raw.githubusercontent.com/tsuruoka-lab/BSD/050fd4241da458377c1ce26b2c31b0af0a20e444/test.json"
@@ -73,6 +71,7 @@ class Dataloader:
     Raises:
         NotImplementedError: When the dataset is not implemented.
     """
+    """
     @staticmethod
     def get_amazon_multilingual_reviews(split):
         if split is None or split == "all":
@@ -87,4 +86,6 @@ class Dataloader:
             return ds.Amazon_reviews_dataset(full_dataset)
         else: 
             return ds.Amazon_reviews_dataset(load_dataset("SetFit/amazon_reviews_multi_en", split = split))
+            
+    """
         

@@ -24,7 +24,7 @@ class Model:
     Raises:
         NotImplementedError: When the function is called on the parent class.
     """
-    def generate(self, text, instruction, system_prompt):
+    def generate(self, text, instruction, system_prompt, temperature):
         raise NotImplementedError("Please Implement this method")
         
      
@@ -69,9 +69,17 @@ class Model:
         
         
 class Mistral(Model):
-    def __init__(self, model):
+    def __init__(self):
         super().__init__()
-        self.model = model
+        
+        model_path = "QuantFactory/Mistral-7B-Instruct-v0.1-GGUF"
+        
+        self.model = Llama.from_pretrained(
+            repo_id="QuantFactory/Mistral-7B-Instruct-v0.1-GGUF",
+            filename="Mistral-7B-Instruct-v0.1.Q2_K.gguf",
+            n_gpu_layers=-1,
+            n_ctx=1024
+        )
        
        
     """
@@ -90,14 +98,17 @@ class Mistral(Model):
     Raises:
         NotImplementedError: When the function is called on the parent class.
     """
-    def generate(self, text, instruction, system_prompt = "You are a helpful assistant"):
+    def generate(self, text, instruction, system_prompt = "You are a helpful assistant", temperature = 0.8):
         text_json = self.get_json_from_string(text)
         input_text = [
             { "role": "system", "content": system_prompt},
             { "role": "user", "content": f"Task: {instruction}, Content: {text_json}"}
         ]        
         
-        response = self.model.create_chat_completion(messages = input_text)
+        response = self.model.create_chat_completion(
+            messages = input_text,
+            temperature = temperature
+        )
         
         return response['choices'][0]['message']['content']
         

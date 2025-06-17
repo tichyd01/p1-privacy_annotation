@@ -23,6 +23,8 @@ def load_model(name):
         return load_mistral()
      
 
+
+#not necessary anymore, do not forget to remove
 """
 loads the mistral - model
 
@@ -31,10 +33,9 @@ Parameters:
 Returns:
     Mistral: the custom model class, containing this specific model
 """     
+"""
 def load_mistral():
     model_path = "QuantFactory/Mistral-7B-Instruct-v0.1-GGUF"
-
-    #device="cuda" if torch.cuda.is_available() else "cpu"
 
     llm = Llama.from_pretrained(
         repo_id="QuantFactory/Mistral-7B-Instruct-v0.1-GGUF",
@@ -44,6 +45,6 @@ def load_mistral():
     )
     
     return mod.Mistral(llm)
-
+"""
     
 

@@ -24,6 +24,9 @@ if __name__ == "__main__":
     #load model
     model = modelloader.load_model(args.args.model)
     
+    #get the temperature
+    temperature = args.args.temperature
+    
     #lists to sve into
     reviews = []
     responses = []
@@ -43,7 +46,7 @@ if __name__ == "__main__":
         
         #inference
         before_time = datetime.now()
-        response = model.generate(sample_review, prompt, system_prompt)
+        response = model.generate(sample_review, prompt, system_prompt, temperature)
         after_time = datetime.now()
         
         
@@ -53,12 +56,23 @@ if __name__ == "__main__":
         #get the json object for the annotated review
         decoded = model.decode(response)
         if "Error" in decoded:
+            print("----------------")
+            print("found Error")
+            print("Review:")
+            print(sample_review)
+            print("Inference:")
+            print(response)
             #inference
             before_time = datetime.now()
-            response = model.generate(sample_review, second_prompt, system_prompt)
+            response = model.generate(sample_review, second_prompt, system_prompt, temperature)
             after_time = datetime.now()
                         
             decoded = model.decode(response)
+            
+            if "Error" in decoded:
+                print("second try error:")
+                print(response)
+            print("----------------")
             
             #time measurement
             elapsed += after_time - before_time
