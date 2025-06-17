@@ -3,6 +3,13 @@ import torch
 import json
 import spacy
 
+from transformers import pipeline
+import torch
+#from awq import AutoAWQForCausalLM
+from transformers import AutoTokenizer
+import model as mod
+from llama_cpp import Llama
+
 class Model:
     def __init__(self):
         self.nlp = spacy.load("en_core_web_sm")
