@@ -18,9 +18,9 @@ Returns:
 
 def load_model(name): 
     if name == "Mistral":
-        return load_mistral()
+        return mod.Mistral()
     else:
-        return load_mistral()
+        return mod.Mistral()
      
 
 
