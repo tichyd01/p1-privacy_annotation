@@ -11,8 +11,8 @@ Do not Forget the rules:
 a possible Output might be:
 '{
 "text":[
-		{"type":"non-sensitive", "text":"Cute but definitely for a small child."}
-		{"type":"private", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."}
+		{"type":"non-sensitive", "text":"Cute but definitely for a small child."},
+		{"type":"private", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."},
 		{"type":"non-sensitive", "text":":("}
 	]
 }' 

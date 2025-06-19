@@ -11,8 +11,8 @@ text:
 Your Input:
 '{
 "text":[
-		{"type":"", "text":"Cute but definitely for a small child."}
-		{"type":"", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."}
+		{"type":"", "text":"Cute but definitely for a small child."},
+		{"type":"", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."},
 		{"type":"", "text":":("}
 
 	]
@@ -21,8 +21,8 @@ Your Input:
 annotated:
 '{
 "text":[
-		{"type":"non-sensitive", "text":"Cute but definitely for a small child."}
-		{"type":"private", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."}
+		{"type":"non-sensitive", "text":"Cute but definitely for a small child."},
+		{"type":"private", "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."},
 		{"type":"non-sensitive", "text":":("}
 
 	]
