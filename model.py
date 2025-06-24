@@ -115,7 +115,7 @@ class Mistral(Model):
         
         response = self.model.create_chat_completion(
             messages = input_text,
-            temperature = temperature
+            temperature = temperature,
             max_tokens = 1024
         )
         
