@@ -2,6 +2,7 @@ import datasets
 import os
 import json
 from datetime import datetime
+from tqdm import tqdm
 
 import dataloader
 import settings
@@ -37,7 +38,7 @@ if __name__ == "__main__":
     #how many iterations we want to perform
     sample_count = args.args.samples
     
-    for _ in range(sample_count):
+    for _ in tqdm(range(sample_count)):
         
         tries = 1
         
@@ -56,12 +57,12 @@ if __name__ == "__main__":
         #get the json object for the annotated review
         decoded = model.decode(response)
         if "Error" in decoded:
-            print("----------------")
-            print("found Error")
-            print("Review:")
-            print(sample_review)
-            print("Inference:")
-            print(response)
+            tqdm.write("----------------")
+            tqdm.write("found Error")
+            tqdm.write("Review:")
+            tqdm.write(sample_review)
+            tqdm.write("Inference:")
+            tqdm.write(response)
             #inference
             before_time = datetime.now()
             response = model.generate(sample_review, second_prompt, system_prompt, temperature)
@@ -70,9 +71,9 @@ if __name__ == "__main__":
             decoded = model.decode(response)
             
             if "Error" in decoded:
-                print("second try error:")
-                print(response)
-            print("----------------")
+                tqdm.write("second try error:")
+                tqdm.write(response)
+            tqdm.write("----------------")
             
             #time measurement
             elapsed += after_time - before_time

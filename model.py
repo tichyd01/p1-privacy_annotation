@@ -85,8 +85,9 @@ class Mistral(Model):
             repo_id="QuantFactory/Mistral-7B-Instruct-v0.1-GGUF",
             filename="Mistral-7B-Instruct-v0.1.Q2_K.gguf",
             n_gpu_layers=-1,
-            n_ctx=1024
+            n_ctx=4096,
         )
+        self.model.verbose = False
        
        
     """
@@ -115,6 +116,7 @@ class Mistral(Model):
         response = self.model.create_chat_completion(
             messages = input_text,
             temperature = temperature
+            max_tokens = 1024
         )
         
         return response['choices'][0]['message']['content']
