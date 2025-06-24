@@ -2,7 +2,6 @@ import datasets
 import os
 import json
 from datetime import datetime
-from tqdm import tqdm
 
 import dataloader
 import settings
@@ -10,6 +9,9 @@ import modelloader
 import model
 import promptloader
 import dataset
+
+from tqdm import tqdm
+
 
 
 
