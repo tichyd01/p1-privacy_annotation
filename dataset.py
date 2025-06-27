@@ -9,6 +9,9 @@ class Dataset:
     
     def __iter__(self):
         raise NotImplementedError("Please Implement this method")
+        
+    def __len__(self):
+        raise NotImplementedError("Please Implement this method")
     
     """
     Gives us the next element in the iterable.
