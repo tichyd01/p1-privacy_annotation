@@ -144,10 +144,10 @@ class Mistral(Model):
             try:
                 json_obj, idx = decoder.raw_decode(text[start:])
                 if "text" in json_obj:
-                    if isinstance(json_obj["text"], list)):
+                    if isinstance(json_obj["text"], list):
                         sent = json_obj["text"][0]
                         if "text" in sent and "type" in sent:
-                            if isinstance(sent["type"], list)):
+                            if isinstance(sent["type"], list):
                                 return json_obj #valid json found
                 text = text[start+1:] #the possible json was not a valid instance
             except json.JSONDecodeError:
