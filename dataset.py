@@ -78,6 +78,9 @@ class Amazon_reviews_dataset(Dataset):
         self.end = start+reviewcount
         
         
+    def __len__(self):
+        return min(self.length, self.end)
+        
     def __iter__(self):
         return self    
     
