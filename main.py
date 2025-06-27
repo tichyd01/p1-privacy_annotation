@@ -59,7 +59,7 @@ if __name__ == "__main__":
         #get the json object for the annotated review
         decoded = model.decode(response)
         if "Error" in decoded:
-            tqdm.write("----------------")
+            tqdm.write("\n\n----------------")
             tqdm.write("found Error")
             tqdm.write("Review:")
             tqdm.write(sample_review)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
             if "Error" in decoded:
                 tqdm.write("second try error:")
                 tqdm.write(response)
-            tqdm.write("----------------")
+            tqdm.write("----------------\n\n")
             
             #time measurement
             elapsed += after_time - before_time

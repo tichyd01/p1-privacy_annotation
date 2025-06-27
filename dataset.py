@@ -95,7 +95,7 @@ class Amazon_reviews_dataset(Dataset):
         NotImplementedError: When called on the parent-class.
     """
     def __next__(self):
-        if self.idx < self.length && self.idx < self.end:
+        if self.idx < self.length and self.idx < self.end:
             datapoint = self.dataset[self.idx]
             self.idx += 1
             return datapoint["text"], datapoint        
