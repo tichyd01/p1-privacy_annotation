@@ -93,11 +93,13 @@ class Llama(Model):
     def __init__(self):
         super().__init__()
         
+        device = 0 if torch.cuda.is_available() else -1
+        
         os.environ["HF_TOKEN"] = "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"
         
         login(token=os.environ["HF_TOKEN"])
         
-        self.pipe = pipeline("text-generation", model="meta-llama/Llama-3.1-405B")
+        self.pipe = pipeline("text-generation", model="meta-llama/Llama-3.1-405B", device=device)
         
     """
     has the model do inference
