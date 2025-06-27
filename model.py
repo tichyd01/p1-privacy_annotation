@@ -143,13 +143,13 @@ class Mistral(Model):
                 break #no "{" found, therefore there cant be a json in the text
             try:
                 json_obj, idx = decoder.raw_decode(text[start:])
-                if "text" in json_obj and "type" in json_obj:
-                    if isinstance(json_obj["text"], list) and isinstance(json_obj["type"], list):
-                        return json_obj #valid json found
-                    else:
-                        text = text[start+1:] #the possible json was not a valid instance
-                else:
-                    text = text[start+1:] #the possible json was not a valid instance
+                if "text" in json_obj:
+                    if isinstance(json_obj["text"], list)):
+                        sent = json_obj["text"][0]
+                        if "text" in sent and "type" in sent:
+                            if isinstance(sent["type"], list)):
+                                return json_obj #valid json found
+                text = text[start+1:] #the possible json was not a valid instance
             except json.JSONDecodeError:
                 text = text[start+1:] #the possible json was not a valid instance
         return json.loads('{"Error": "no json found"}')
