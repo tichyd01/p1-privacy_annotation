@@ -12,7 +12,7 @@ def parse_arguments():
     parser.add_argument(
         "--samples",
         type=int,
-        default = 100,
+        default = 3,
         help = "specify how many samples should be used"
     )
     parser.add_argument(
@@ -21,6 +21,12 @@ def parse_arguments():
         choices = ["train", "test", "validation", "all"],
         default = "all",
         help = "specify which split of the data you want to use"
+        )
+    parser.add_argument(
+        "--start_idx", 
+        type=int, 
+        default = 0,
+        help = "specify at which index of the dataset to start"
         )
     parser.add_argument(
         "--model",

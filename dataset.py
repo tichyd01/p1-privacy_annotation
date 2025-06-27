@@ -7,6 +7,9 @@ import dataset as ds
 
 class Dataset:
     
+    def __iter__(self):
+        raise NotImplementedError("Please Implement this method")
+    
     """
     Gives us the next element in the iterable.
 
@@ -20,7 +23,7 @@ class Dataset:
     Raises:
         NotImplementedError: When called on the parent-class.
     """
-    def get_next(self):
+    def __next__(self):
         raise NotImplementedError("Please Implement this method")
         
     """
@@ -57,7 +60,7 @@ class Dataset:
         
         
 class Amazon_reviews_dataset(Dataset):
-    def __init__(self, split):
+    def __init__(self, split, start, reviewcount):
         if split is None or split == "all":
             dataset = load_dataset("SetFit/amazon_reviews_multi_en")
             
@@ -70,8 +73,14 @@ class Amazon_reviews_dataset(Dataset):
         else: 
             self.dataset = load_dataset("SetFit/amazon_reviews_multi_en", split = split)
         
-        self.idx = 0
+        self.length = len(self.dataset)
+        self.idx = start
+        self.end = start+reviewcount
         
+        
+    def __iter__(self):
+        return self    
+    
     """
     Gives us the next element in the iterable.
 
@@ -85,10 +94,13 @@ class Amazon_reviews_dataset(Dataset):
     Raises:
         NotImplementedError: When called on the parent-class.
     """
-    def get_next(self):
-        datapoint = self.dataset[self.idx]
-        self.idx += 1
-        return datapoint["text"], datapoint        
+    def __next__(self):
+        if self.idx < self.length && self.idx < self.end:
+            datapoint = self.dataset[self.idx]
+            self.idx += 1
+            return datapoint["text"], datapoint        
+        else:
+            raise StopIteration
 
         
     """

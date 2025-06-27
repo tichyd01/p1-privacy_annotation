@@ -20,9 +20,15 @@ if __name__ == "__main__":
     
     #get the prompts from their respective files
     (prompt, system_prompt, second_prompt) = promptloader.get_prompts(args.args.prompt, args.args.system_prompt, args.args.iteration_prompt)
-
+    
+    #how many iterations we want to perform
+    sample_count = args.args.samples
+    
+    #start index
+    start = args.args.start_idx
+    
     #get the dataset
-    ds = dataloader.Dataloader.load_data(args.args.dataset, args.args.split)
+    ds = dataloader.Dataloader.load_data(args.args.dataset, args.args.split, start, sample_count)
 
     #load model
     model = modelloader.load_model(args.args.model)
@@ -37,15 +43,9 @@ if __name__ == "__main__":
     inference_times = []
     try_list = []
     
-    #how many iterations we want to perform
-    sample_count = args.args.samples
-    
-    for _ in tqdm(range(sample_count)):
+    for sample_review, datapoint in tqdm(ds):
         
         tries = 1
-        
-        #get the next review
-        sample_review, datapoint = ds.get_next()
         
         #inference
         before_time = datetime.now()
