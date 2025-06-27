@@ -31,8 +31,8 @@ def parse_arguments():
     parser.add_argument(
         "--model",
         type=str,
-        choices = ["Mistral"],
-        default = "Mistral",
+        choices = ["Mistral", "Llama"],
+        default = "Llama",
         help = "specify what model you want to use"
         )
     parser.add_argument(
