@@ -19,7 +19,7 @@ Returns:
 def load_model(name): 
     if name == "Mistral":
         return mod.Mistral()
-    if name == "Llama"
+    if name == "Llama":
         return mod.Llama()
     else:
         return mod.Mistral()

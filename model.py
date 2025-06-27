@@ -97,8 +97,7 @@ class Llama(Model):
         
         login(token=os.environ["HF_TOKEN"])
         
-        self.tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.1-405B")
-        self.model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.1-405B")
+        self.pipe = pipeline("text-generation", model="meta-llama/Llama-3.1-405B")
         
     """
     has the model do inference
@@ -117,16 +116,12 @@ class Llama(Model):
         NotImplementedError: When the function is called on the parent class.
     """
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant", temperature = 0.8):
-        text_json = self.get_json_from_string(text)
-        input_text = [
-            { "role": "system", "content": system_prompt},
-            { "role": "user", "content": f"Task: {instruction}, Content: {text_json}"}
-        ]        
+        text_json = self.get_json_from_string(text)     
         
-        prompt = self.tokenizer(f"{system_prompt}\n\nTask: {instruction}\nContent: {text_json}\n")
+        prompt = f"{system_prompt}\n\nTask: {instruction}\nContent: {text_json}\n"
         
-        generated_ids = model.generate(**model_inputs, max_length=4096)
-        return tokenizer.batch_decode(generated_ids)[0]
+        res = self.pipe(prompt, max_new_tokens=4096)
+        return res[0]["generated_text"]
         
     """
     has the model do inference
