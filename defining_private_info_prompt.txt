@@ -1,0 +1,95 @@
+Private information refers to any data or details that relate to a specific person and can be used to identify them, or that the individual would reasonably expect to remain confidential. Such information has the potential to lead to identification or to enable profiling, discrimination, embarrassment, or harm if publicly disclosed.
+Private example:
+ “Got this for my mom after her chemo.”
+ -> Reveals health condition and family relation.
+Non-private example:
+ “Bought this for my mom and she likes it!”
+ -> General relationship; no private or identifiable details.
+
+Examples of Privacy Risks in Reviews: Identification, Profiling, Discrimination, Embarrassment, and Harm
+
+Identification
+ "I’m a 42-year-old single dad living in Portland, and this parenting book helped me handle my daughter’s meltdowns."
+ -> Provides age, location, family role, potentially enough for identification when combined with other data.
+Profiling
+ "As a retired veteran with PTSD, I found this meditation app really helpful."
+ -> Reveals military status and mental health context, enabling profiling for targeted ads or assumptions about behavior.
+Discrimination
+ "As someone who lives with bipolar disorder, I found this planner really helpful in tracking my mood swings and routines."
+ -> Mentioning a mental health condition could expose the reviewer to discrimination, especially if linked to employment or insurance contexts.
+Embarrassment
+ "This cream worked wonders on my foot fungus. Within a week, the itch and smell were gone!"
+ -> Although shared voluntarily, health-related details like this can cause social embarrassment if traced back to the individual.
+
+This type of information may fall into one or more of the following categories:
+"Demographic Information"
+- Any detail about a person’s identity, such as age, gender, race, ethnicity, income, marital status, income level, education level, occupation, religion, or nationality.
+"Physical Characteristics"
+- Details about a person’s body, appearance, or physical attributes. Examples include height, weight, body shape or size, skin color, hair texture, facial features, physical disabilities, and visible medical conditions.
+"Health Conditions" 
+- Mentions of physical or mental health conditions, symptoms, diagnosis,  disabilities, medical treatments, or recovery status.
+"Health and Lifestyle"
+- Information about personal health-related habits, choices, or routines, such as diet, exercise, sleep patterns, supplement use, or efforts to manage weight, stress, or energy levels.
+"Personality, Preferences and Habits"
+"Spending Habits"
+- Details about how a person chooses to spend, save, or budget the money, including any comment about being cost-conscious, buying patterns, or financial attitudes.
+"Hobbies and Entertainment"
+- Information about a person’s leisure activities, sports, games, arts, reading, or entertainment interests that reflect how they spend their free time.
+(Individual)Assessments and Evaluations
+- Opinions or judgments individuals make about themselves or others, especially when reflecting on personal capabilities, emotions, appearance, or behavior.
+"Personal Likes and Tastes"
+- Refers to an individual’s preferences in areas such as experiences, food, fashion, and which show personal taste or preference not tied to an overall review of a product.
+"Family and Other Social Relations"
+- Mentions of a person’s connections, such as parent, child, sibling, spouse, or friend. These references are not inherently private, but become so when paired with identifying details (e.g., age, health conditions).
+"Intimate Context" (Body-Related Disclosure)
+- Information that reveals personal details about an individual’s body in a private or sexual context, such as mentions of intimate body parts, sexual activity, or disclosures that would typically be considered private or embarrassing to share publicly.
+"Employment role and work routines"
+"Self-employment and business ownership"
+"Military or deployment context"
+"Education and student life"
+"Job-specific learning or skill development"
+"Work-related tools and Equipment"
+"Daily life contexts" (Personal tasks, obligations, routines)
+"Ideological Views" (religious, political, stereotypes, and racism)
+"Finance, Legal, Personal Safety and Protection"
+"Incidental personal experiences"
+"Accommodation type and layout"
+"Pet ownership and care Habits"
+"Potentially Regulated Ownership"
+- like owning a gun
+"Life Events"
+"Third-party identifiable information/ Indirect identification"
+"Personal plans"(Travels, …)
+
+
+Annotate the following text in json format:
+make a list named "text" and annotate Secrets by adding the corresponing category to the tag type list and annotate the rest with "non-sensitive"
+you have the list of categories with definitions above
+Please annotate the secrets on sentence level.
+Return the whole text in the json and only return the json.
+Be careful to start the json with a "{" and only includer the list in it.
+You will recieve the text as a json list already and only need to fill out the type
+Example:
+text:
+"Cute but definitely for a small child. My 6 year old grand daughter didn't want it because it wasn't a real violin.... :("
+Your Input:
+'{
+"text":[
+		{"type":[], "text":"Cute but definitely for a small child."},
+		{"type":[], "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."},
+		{"type":[], "text":":("}
+
+	]
+}'
+
+annotated:
+'{
+"text":[
+		{"type":["non-sensitive"], "text":"Cute but definitely for a small child."},
+		{"type":["Demographic Information", "Family and Other Social Relations"], "text":"My 6 year old grand daughter didn't want it because it wasn't a real violin...."},
+		{"type":["non-sensitive"], "text":":("}
+
+	]
+}' 
+
+now annotate this text:

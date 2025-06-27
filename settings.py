@@ -44,7 +44,7 @@ def parse_arguments():
     parser.add_argument(
         "--prompt",
         type=str,
-        default = "./prompt.txt",
+        default = "./defining_private_info_prompt.txt",
         help = "specify the path to a file which contains the prompt"
     )
     parser.add_argument(

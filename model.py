@@ -66,7 +66,7 @@ class Model:
         sentences = []
         for sent in doc.sents:
             json_obj = {
-                "type": "",
+                "type": [],
                 "text": str(sent)
             }
             sentences.append(json_obj)
@@ -143,8 +143,8 @@ class Mistral(Model):
                 break #no "{" found, therefore there cant be a json in the text
             try:
                 json_obj, idx = decoder.raw_decode(text[start:])
-                if "text" in json_obj:
-                    if isinstance(json_obj["text"], list):
+                if "text" in json_obj and "type" in json_obj:
+                    if isinstance(json_obj["text"], list) and isinstance(json_obj["type"], list):
                         return json_obj #valid json found
                     else:
                         text = text[start+1:] #the possible json was not a valid instance
