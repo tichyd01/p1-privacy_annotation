@@ -126,36 +126,6 @@ class Llama(Model):
         res = self.pipe(messages, max_new_tokens=1024, temperature = temperature)
         return res[0]["generated_text"][-1]
         
-    """
-    has the model do inference
-    the model will get text and instruction and build a prompt from those
-    the system prompt for the model will be given by the system_prompt variable
-
-    Parameters:
-        text (String): the text over which inference is wanted
-        instruction (String): the task-prompt that the model will get
-        system_prompt (String): the system_prompt that the model will get
-
-    Returns:
-        String: a string of what the model returned, at best in json format
-        
-    Raises:
-        NotImplementedError: When the function is called on the parent class.
-    """
-    def generate(self, text, instruction, system_prompt = "You are a helpful assistant", temperature = 0.8):
-        text_json = self.get_json_from_string(text)
-        input_text = [
-            { "role": "system", "content": system_prompt},
-            { "role": "user", "content": f"Task: {instruction}, Content: {text_json}"}
-        ]        
-        
-        response = self.model.create_chat_completion(
-            messages = input_text,
-            temperature = temperature,
-            max_tokens = 1024
-        )
-        
-        return response['choices'][0]['message']['content']
         
     
 class Mistral(Model):
