@@ -92,14 +92,12 @@ class Model:
 class Llama(Model):
     def __init__(self):
         super().__init__()
-        
-        device = 0 if torch.cuda.is_available() else -1
-        
+                
         os.environ["HF_TOKEN"] = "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"
         
         login(token=os.environ["HF_TOKEN"])
         
-        self.pipe = pipeline("text-generation", model="meta-llama/Llama-3.1-405B", device=device)
+        self.pipe = pipeline("text-generation", model="meta-llama/Meta-Llama-3.1-8B-Instruct", model_kwargs={"torch_dtype": torch.bfloat16}, device_map="auto",)
         
     """
     has the model do inference
@@ -118,12 +116,15 @@ class Llama(Model):
         NotImplementedError: When the function is called on the parent class.
     """
     def generate(self, text, instruction, system_prompt = "You are a helpful assistant", temperature = 0.8):
-        text_json = self.get_json_from_string(text)     
-        
-        prompt = f"{system_prompt}\n\nTask: {instruction}\nContent: {text_json}\n"
-        
-        res = self.pipe(prompt, max_new_tokens=4096)
-        return res[0]["generated_text"]
+        text_json = self.get_json_from_string(text)    
+
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"Task: {instruction}, Content: {text_json}"}
+        ]
+                
+        res = self.pipe(messages, max_new_tokens=1024, temperature = temperature)
+        return res[0]["generated_text"][-1]
         
     """
     has the model do inference
