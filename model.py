@@ -124,7 +124,7 @@ class Llama(Model):
         ]
                 
         res = self.pipe(messages, max_new_tokens=1024, temperature = temperature)
-        return res[0]["generated_text"][-1]
+        return res[0]["generated_text"][-1]["content"]
         
         
     
