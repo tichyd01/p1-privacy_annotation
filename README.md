@@ -38,8 +38,9 @@ However they will be listed here as well:
 ### Options
 - `--dataset`  
   **Type**: String  
-  *Choices*: `amazon_multilingual_reviews`  
-  Specify which dataset to use.
+  Specify which dataset to use.  
+  *Choices*: [`amazon_multilingual_reviews`]
+    - *amazon_multilingual_reviews*: found at: `https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en`
 
 - `--samples`  
   **Type**: Integer  
@@ -47,8 +48,8 @@ However they will be listed here as well:
 
 - `--split`  
   **Type**: String  
-  *Choices*: `train`, `test`, `validation`, `all`  
-  Specify what split of the dataset should be used
+  Specify what split of the dataset should be used  
+  *Choices*: [`train`, `test`, `validation`, `all`]  
 
 - `--start_idx`  
   **Type**: Integer  
@@ -56,8 +57,10 @@ However they will be listed here as well:
 
 - `--model`  
   **Type**: String  
-  *Choices*: `Mistral`, `Llama`   
-  Specify which model to use.
+  Specify which model to use.  
+  *Choices*: [`Mistral`, `Llama`]
+    - *Mistral*: a quantized mistral found at: `https://huggingface.co/QuantFactory/Mistral-7B-Instruct-v0.1-GGUF`
+    - *Llama*: a Llama instruct found at: `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct`
 
 - `--temperature`  
   **Type**: Float  
