@@ -1,14 +1,11 @@
-from llama_cpp import Llama
 import torch
 import json
 import spacy
-
-from transformers import pipeline
-import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
-import model as mod
-from llama_cpp import Llama
 import os
+
+from llama_cpp import Llama as ll
+from transformers import pipeline
+from transformers import AutoTokenizer, AutoModelForCausalLM
 from huggingface_hub import login
 
 class Model:
@@ -134,7 +131,7 @@ class Mistral(Model):
         
         model_path = "QuantFactory/Mistral-7B-Instruct-v0.1-GGUF"
         
-        self.model = Llama.from_pretrained(
+        self.model = ll.from_pretrained(
             repo_id="QuantFactory/Mistral-7B-Instruct-v0.1-GGUF",
             filename="Mistral-7B-Instruct-v0.1.Q2_K.gguf",
             n_gpu_layers=-1,
