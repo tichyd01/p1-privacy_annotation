@@ -94,6 +94,7 @@ if __name__ == "__main__":
         reviews.append(sample_review)
         
         
+    # if you do not want to read the file do:
     print(responses)
     
     #write results to file
@@ -134,14 +135,3 @@ if __name__ == "__main__":
         print("Error savong Results:", e)
     
     
-    """sample_review = ds[41]["text"]
-    response = model.generate(sample_review, prompt, system_prompt)
-    reviews.append(sample_review)
-    responses.append(response)
-    
-    for x in range(sample_count+1):
-        print("review: ")
-        print(reviews[x])
-        print("response: ")
-        print(responses[x])
-        print("-------------")"""

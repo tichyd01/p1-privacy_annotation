@@ -5,7 +5,7 @@ def parse_arguments():
     parser.add_argument(
         "--dataset",
         type=str, 
-        choices = ["amazon_multilingual_reviews", "BSD"],
+        choices = ["amazon_multilingual_reviews"],
         default = "amazon_multilingual_reviews",
         help = "specify the dataset you want to use"
         )

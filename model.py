@@ -175,31 +175,3 @@ class Mistral(Model):
         return response['choices'][0]['message']['content']
         
         
-    """
-    transform the output of the model into a json
-
-    Parameters:
-        text (String): the text, from which the json should be extrapolated
-
-    Returns:
-        dict: a dictionary, containing the json object
-        
-    """
-    def decode(self, text):
-        decoder = json.JSONDecoder()
-        while len(text)>0:
-            try:
-                start = text.index('{')
-            except ValueError:
-                break #no "{" found, therefore there cant be a json in the text
-            try:
-                json_obj, idx = decoder.raw_decode(text[start:])
-                if "text" in json_obj:
-                    if isinstance(json_obj["text"], list):
-                        sent = json_obj["text"][0]
-                        if "text" in sent and "type" in sent:
-                            return json_obj #valid json found
-                text = text[start+1:] #the possible json was not a valid instance
-            except json.JSONDecodeError:
-                text = text[start+1:] #the possible json was not a valid instance
-        return json.loads('{"Error": "no json found"}')

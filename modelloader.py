@@ -26,27 +26,5 @@ def load_model(name):
      
 
 
-#not necessary anymore, do not forget to remove
-"""
-loads the mistral - model
-
-Parameters:
-
-Returns:
-    Mistral: the custom model class, containing this specific model
-"""     
-"""
-def load_mistral():
-    model_path = "QuantFactory/Mistral-7B-Instruct-v0.1-GGUF"
-
-    llm = Llama.from_pretrained(
-        repo_id="QuantFactory/Mistral-7B-Instruct-v0.1-GGUF",
-        filename="Mistral-7B-Instruct-v0.1.Q2_K.gguf",
-        n_gpu_layers=-1,
-        n_ctx=1024
-    )
-    
-    return mod.Mistral(llm)
-"""
     
 
