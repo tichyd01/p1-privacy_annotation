@@ -32,7 +32,7 @@ def parse_arguments():
         "--model",
         type=str,
         choices = ["Mistral", "Llama"],
-        default = "Llama",
+        default = "Mistral",
         help = "specify what model you want to use"
         )
     parser.add_argument(
@@ -44,7 +44,7 @@ def parse_arguments():
     parser.add_argument(
         "--prompt",
         type=str,
-        default = "./defining_private_info_prompt.txt",
+        default = "./prompt.txt",
         help = "specify the path to a file which contains the prompt"
     )
     parser.add_argument(
