@@ -112,7 +112,7 @@ In order to add a dataset do the following:
     - \_\_init__(self, split, start, reviewcount): Initialize the class
       - The given split of the dataset is download, beware that "split" can be "all", so they might need to be concatenated.
       - "start" gives the first index to iterate from
-      - "reviewcount" will show how many samples the model should iterate over.
+      - "count" will show how many samples the model should iterate over.
     - \_\_len__(self): Gives the length of the dataset, used for tqdm
     - \_\_iter__(self): Initialize the iterable
     - \_\_next__(self): Returns the next element in the iterable, it needs to return both the text to be annotated as well as the entire datapoint
