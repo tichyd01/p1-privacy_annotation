@@ -63,7 +63,7 @@ class Dataset:
         
         
 class Amazon_reviews_dataset(Dataset):
-    def __init__(self, split, start, reviewcount):
+    def __init__(self, split, start, count):
         if split is None or split == "all":
             dataset = load_dataset("SetFit/amazon_reviews_multi_en")
             
@@ -71,18 +71,19 @@ class Amazon_reviews_dataset(Dataset):
             test_ds = dataset["test"]
             val_ds = dataset["validation"]
             
-            self.dataset = full_dataset = concatenate_datasets([train_ds, test_ds, val_ds])
+            self.dataset = concatenate_datasets([train_ds, test_ds, val_ds])
             
         else: 
             self.dataset = load_dataset("SetFit/amazon_reviews_multi_en", split = split)
         
+        self.start = start
         self.length = len(self.dataset)
         self.idx = start
-        self.end = start+reviewcount
+        self.end = start+count
         
         
     def __len__(self):
-        return min(self.length, self.end)
+        return min(self.length - self.start, self.end - self.start)
         
     def __iter__(self):
         return self    

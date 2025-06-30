@@ -19,11 +19,11 @@ class Dataloader:
         NotImplementedError: When the dataset is not implemented.
     """
     @staticmethod
-    def load_data(dataset_name, split, start, reviewcount):
+    def load_data(dataset_name, split, start, count):
         if dataset_name == "amazon_multilingual_reviews":
-            return ds.Amazon_reviews_dataset(split, start, reviewcount)
+            return ds.Amazon_reviews_dataset(split, start, count)
         else:
-            return ds.Amazon_reviews_dataset(split, start, reviewcount)
+            return ds.Amazon_reviews_dataset(split, start, count)
     
     
         
