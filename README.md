@@ -29,7 +29,7 @@ The program can be run using:
 
 `$ python main.py`
 
-There are comand line arguments that can be parsed into the program. To show some info about them this command can be used:
+There are command line arguments that can be parsed into the program. To show some info about them this command can be used:
 
 `$ python main.py --help`
 
@@ -53,7 +53,7 @@ However they will be listed here as well:
 
 - `--start_idx`  
   **Type**: Integer  
-  The Index of the dataset where you want to start the annotation
+  The index of the dataset where you want to start the annotation
 
 - `--model`  
   **Type**: String  
@@ -113,14 +113,14 @@ In order to add a dataset do the following:
   - It must inherit from the "Dataset" class
   - It needs to implement a few functions:
     - \_\_init__(self, split, start, reviewcount): Initialize the class
-      - The given split of the dataset is download, beware that "split" can be "all", so they might need to be concatenated.
+      - The given split of the dataset that should be used, beware that "split" can be "all", so all of them might need to be concatenated.
       - "start" gives the first index to iterate from
       - "count" will show how many samples the model should iterate over.
     - \_\_len__(self): Gives the length of the dataset, used for tqdm
     - \_\_iter__(self): Initialize the iterable
     - \_\_next__(self): Returns the next element in the iterable, it needs to return both the text to be annotated as well as the entire datapoint
     - generate_json(self, decoded, datapoint): Generate a full datapoint with the returned annotated datapoint
-      - decoded will be a dictionary that that can have two options
+      - decoded will be a dictionary that can have two options
         - decoded["Error"] exists: the Model did not generate a valid json, so we need to show that it did not work in the annotated dataset
         - decoded["text"] exists: under decoded["text"] you will find a list of annotated sentences
       - you can use "self.calculate_edit_distance(datapoint["text"], decoded["text"])" to get the edit distance between the annotated sentences and the original text to see similarity
