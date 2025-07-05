@@ -12,7 +12,7 @@ def parse_arguments():
     parser.add_argument(
         "--samples",
         type=int,
-        default = 3,
+        default = 100,
         help = "specify how many samples should be used"
     )
     parser.add_argument(
@@ -44,7 +44,7 @@ def parse_arguments():
     parser.add_argument(
         "--prompt",
         type=str,
-        default = "./prompt.txt",
+        default = "./defining_private_info_prompt.txt",
         help = "specify the path to a file which contains the prompt"
     )
     parser.add_argument(
@@ -56,7 +56,7 @@ def parse_arguments():
     parser.add_argument(
         "--iteration_prompt",
         type=str,
-        default = "./iteration_prompt.txt",
+        default = "./defining_private_info_prompt.txt",
         help = "specify the path to a file which contains the prompt with which to query if the first one failed"
     )
     parser.add_argument(

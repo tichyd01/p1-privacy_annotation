@@ -30,36 +30,49 @@ This type of information may fall into one or more of the following categories:
 - Mentions of physical or mental health conditions, symptoms, diagnosis,  disabilities, medical treatments, or recovery status.
 "Health and Lifestyle"
 - Information about personal health-related habits, choices, or routines, such as diet, exercise, sleep patterns, supplement use, or efforts to manage weight, stress, or energy levels.
-"Personality, Preferences and Habits"
 "Spending Habits"
 - Details about how a person chooses to spend, save, or budget the money, including any comment about being cost-conscious, buying patterns, or financial attitudes.
 "Hobbies and Entertainment"
 - Information about a person’s leisure activities, sports, games, arts, reading, or entertainment interests that reflect how they spend their free time.
 (Individual)Assessments and Evaluations
-- Opinions or judgments individuals make about themselves or others, especially when reflecting on personal capabilities, emotions, appearance, or behavior.
-"Personal Likes and Tastes"
+- Opinions or judgments individuals make about themselves or others, especially when reflecting on personal capabilities, emotions, appearance, or behavior, and not about the product’s quality or performance.
+Personal Likes and Tastes"
 - Refers to an individual’s preferences in areas such as experiences, food, fashion, and which show personal taste or preference not tied to an overall review of a product.
 "Family and Other Social Relations"
 - Mentions of a person’s connections, such as parent, child, sibling, spouse, or friend. These references are not inherently private, but become so when paired with identifying details (e.g., age, health conditions).
 "Intimate Context" (Body-Related Disclosure)
 - Information that reveals personal details about an individual’s body in a private or sexual context, such as mentions of intimate body parts, sexual activity, or disclosures that would typically be considered private or embarrassing to share publicly.
 "Employment role and work routines"
+- Descriptions of one’s job title, daily tasks, schedules, or typical responsibilities at work.
 "Self-employment and business ownership"
+- Information about running one’s own business or freelance practice, including services offered and business operations.
 "Military or deployment context"
+- Mentions of active-duty status, branch, deployments, bases, or military duties.
 "Education and student life"
+- Details about being enrolled in courses or programs, institutions attended, study routines, or academic roles.
 "Job-specific learning or skill development"
+- References to acquiring or honing skills directly tied to one’s profession (e.g., certification training, software proficiency).
 "Work-related tools and Equipment"
+- Information about an individual’s everyday personal tasks, obligations, or routines.
 "Daily life contexts" (Personal tasks, obligations, routines)
+- Information about an individual’s financial status, obligations, or involvement with legal systems. This includes, for example: Personal finances (debts, budgeting habits), insurance coverage or tax matters, contracts, or regulatory compliance issues
 "Ideological Views" (religious, political, stereotypes, and racism)
+- Expressions of a person’s political, religious, or philosophical beliefs, including moral principles, policy positions, and broader worldviews. This also covers value judgments or prejudices (e.g., racist, sexist, or other discriminatory opinions) that reflect how an individual interprets society and its norms.
 "Finance, Legal, Personal Safety and Protection"
+- Mentions of unplanned/unwanted personal experiences or mishaps that arise in the review text, such as accidents, unexpected failures, or unplanned situations.
 "Incidental personal experiences"
+- Mentions of significant personal milestones, transitions, or celebrations, such as moving, marriage, having a child, graduations, or loss.
 "Accommodation type and layout"
 "Pet ownership and care Habits"
 "Potentially Regulated Ownership"
 - like owning a gun
 "Life Events"
+- Mentions of significant personal milestones, transitions, or celebrationsو such as moving, marriage, having a child, graduations, or loss.
 "Third-party identifiable information/ Indirect identification"
 "Personal plans"(Travels, …)
+- Mentions of an individual’s upcoming, ongoing, or recent personal plans, including travel, events, purchases, scheduling decisions, or other intentions.
+"Personal Safety and Protection Contexts"
+- Mentions of situations, concerns, or actions related to an individual's physical safety, personal protection, security risks, or exposure to harm.
 
 
 Annotate the following text in json format:
